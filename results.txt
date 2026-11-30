@@ -1,0 +1,93 @@
+Task 0 - Text Classification Benchmark (20 Newsgroups)
+============================================================
+
+FINAL ANSWER (full 20-category dataset)
+Best feature extractor: TF-IDF
+Best algorithm:         SVM (Linear)
+Accuracy: 0.6851 | Macro F1: 0.6743
+
+(On the 2-category subset the best was TF-IDF + Logistic Regression, accuracy 0.9571)
+
+
+PART A - 2 different categories (sci.space, rec.sport.hockey)
+-------------------------------------------------------------
+
+Accuracy by feature extractor (rows) and algorithm (columns)
+
+Algorithm         Multinomial NB  Logistic Regression  SVM (Linear)  Decision Tree
+Feature Extractor                                                                 
+CountVectorizer           0.9496               0.9206        0.9029         0.8651
+TF-IDF                    0.9533               0.9571        0.9496         0.8676
+Word2Vec                     N/A               0.9142        0.9155         0.7629
+Doc2Vec                      N/A               0.9206        0.9231         0.9130
+FastText                     N/A               0.9092        0.9092         0.7957
+
+All configurations (sorted by accuracy)
+
+Feature Extractor           Algorithm Accuracy Macro F1 Train+Predict Time (s)
+           TF-IDF Logistic Regression   0.9571   0.9571                 0.0243
+           TF-IDF      Multinomial NB   0.9533   0.9533                 0.0026
+  CountVectorizer      Multinomial NB   0.9496   0.9496                 0.0039
+           TF-IDF        SVM (Linear)   0.9496   0.9495                 0.0047
+          Doc2Vec        SVM (Linear)   0.9231   0.9231                 0.0105
+          Doc2Vec Logistic Regression   0.9206   0.9205                 0.0089
+  CountVectorizer Logistic Regression   0.9206   0.9204                 0.0341
+         Word2Vec        SVM (Linear)   0.9155   0.9155                 0.0177
+         Word2Vec Logistic Regression   0.9142   0.9142                 0.0468
+          Doc2Vec       Decision Tree    0.913    0.913                 0.0401
+         FastText Logistic Regression   0.9092    0.909                 0.0431
+         FastText        SVM (Linear)   0.9092    0.909                 0.0166
+  CountVectorizer        SVM (Linear)   0.9029   0.9026                   0.01
+           TF-IDF       Decision Tree   0.8676   0.8674                 0.0825
+  CountVectorizer       Decision Tree   0.8651   0.8648                 0.0676
+         FastText       Decision Tree   0.7957   0.7954                 0.0508
+         Word2Vec       Decision Tree   0.7629   0.7624                 0.0568
+         Word2Vec      Multinomial NB      N/A      N/A                    N/A
+         FastText      Multinomial NB      N/A      N/A                    N/A
+          Doc2Vec      Multinomial NB      N/A      N/A                    N/A
+
+BEST: TF-IDF + Logistic Regression (accuracy 0.9571, macro F1 0.9571)
+
+
+PART B - all 20 categories
+--------------------------
+
+Accuracy by feature extractor (rows) and algorithm (columns)
+
+Algorithm         Multinomial NB  Logistic Regression  SVM (Linear)  Decision Tree
+Feature Extractor                                                                 
+CountVectorizer           0.6354               0.5957        0.5728         0.3496
+TF-IDF                    0.6806               0.6814        0.6851         0.3500
+Word2Vec                     N/A               0.4226        0.4142         0.1995
+Doc2Vec                      N/A               0.4239        0.3821         0.2080
+FastText                     N/A               0.4279        0.4219         0.1887
+
+All configurations (sorted by accuracy)
+
+Feature Extractor           Algorithm Accuracy Macro F1 Train+Predict Time (s)
+           TF-IDF        SVM (Linear)   0.6851   0.6743                 0.6343
+           TF-IDF Logistic Regression   0.6814   0.6716                  5.374
+           TF-IDF      Multinomial NB   0.6806   0.6645                 0.0226
+  CountVectorizer      Multinomial NB   0.6354   0.6097                 0.0264
+  CountVectorizer Logistic Regression   0.5957   0.5873                 8.5134
+  CountVectorizer        SVM (Linear)   0.5728   0.5629                 4.0506
+         FastText Logistic Regression   0.4279   0.4116                 2.2351
+          Doc2Vec Logistic Regression   0.4239   0.4066                 1.1055
+         Word2Vec Logistic Regression   0.4226   0.4093                 1.7197
+         FastText        SVM (Linear)   0.4219   0.3838                23.4568
+         Word2Vec        SVM (Linear)   0.4142   0.3762                14.8463
+          Doc2Vec        SVM (Linear)   0.3821   0.3462                 6.1763
+           TF-IDF       Decision Tree     0.35    0.389                 2.7913
+  CountVectorizer       Decision Tree   0.3496   0.3919                 2.4064
+          Doc2Vec       Decision Tree    0.208   0.2039                  1.042
+         Word2Vec       Decision Tree   0.1995   0.1975                 0.9929
+         FastText       Decision Tree   0.1887   0.1859                 0.9079
+         Word2Vec      Multinomial NB      N/A      N/A                    N/A
+         FastText      Multinomial NB      N/A      N/A                    N/A
+          Doc2Vec      Multinomial NB      N/A      N/A                    N/A
+
+BEST: TF-IDF + SVM (Linear) (accuracy 0.6851, macro F1 0.6743)
+
+
+Metadata removed: headers, footers, quotes (as recommended in the scikit-learn docs).
+N/A = Multinomial Naive Bayes needs non-negative inputs; embeddings contain negative values.
